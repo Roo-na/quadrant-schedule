@@ -1,0 +1,183 @@
+.app {
+  min-height: 100vh;
+  padding: 48px 56px 64px;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 头部 */
+.app__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.app__header-left {
+  flex: 1;
+}
+
+.app__title {
+  margin: 0 0 10px 0;
+  font-size: 1.9rem;
+  font-weight: 300;
+  color: var(--text-primary, #3c4043);
+  letter-spacing: 0.04em;
+}
+
+.app__date {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-secondary, #5f6368);
+}
+
+.app__add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--text-primary, #3c4043);
+  font-size: 0.9rem;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.app__add-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+}
+
+.app__add-btn-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.app__main {
+  width: 100%;
+}
+
+/* 四象限：repeat(2, 1fr)，gap 32px，占满宽度 */
+.app__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 40px 24px 56px;
+  }
+
+  .app__header {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 40px;
+  }
+
+  .app__add-btn {
+    align-self: flex-end;
+  }
+
+  .app__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* 弹窗：轻模糊 8px、白色半透明、24px 圆角、柔和阴影、空气感 */
+.app__modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 40px;
+  animation: app-fade-in 0.3s ease;
+}
+
+@keyframes app-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.app__modal {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06), 0 2px 16px rgba(0, 0, 0, 0.03);
+  padding: 0;
+  animation: app-modal-in 0.35s ease;
+}
+
+@keyframes app-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.app__modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px 0;
+  margin-bottom: 4px;
+}
+
+.app__modal-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--text-primary, #3c4043);
+}
+
+.app__modal-close {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-muted, #80868b);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+  font-weight: 300;
+}
+
+.app__modal-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary, #3c4043);
+}
+
+.app__modal .add-task-form {
+  border-radius: 0 0 24px 24px;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+}
